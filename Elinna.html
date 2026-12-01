@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>சாரி • Elinna ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #08080e;
+      --bg-card: rgba(20, 20, 32, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-main: #f8f7ff;
+      --text-soft: #bcb8d4;
+      --accent-rose: #ff6b9d;
+      --accent-violet: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 107, 157, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(255, 107, 157, 0.12), transparent 50%),
+        var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+      animation: orbFloat 10s ease-in-out infinite alternate;
+    }
+
+    .bg-orb.one {
+      width: 250px;
+      height: 250px;
+      background: rgba(255, 107, 157, 0.16);
+      top: 6%;
+      left: 5%;
+    }
+
+    .bg-orb.two {
+      width: 280px;
+      height: 280px;
+      background: rgba(139, 92, 246, 0.16);
+      bottom: 8%;
+      right: 5%;
+      animation-delay: -4s;
+    }
+
+    .bg-orb.three {
+      width: 190px;
+      height: 190px;
+      background: rgba(255, 148, 194, 0.11);
+      top: 52%;
+      left: 52%;
+      animation-delay: -7s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, -24px) scale(1.1); }
+    }
+
+    .bg-sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 210, 230, 0.65);
+      box-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+      animation: sparklePulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.4); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .level-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-violet));
+    }
+
+    .stage {
+      position: relative;
+      min-height: 248px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 42% 45%, rgba(255, 107, 157, 0.11), transparent 65%),
+        rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 14px;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .scene-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .scene-walk-in {
+      animation: smoothWalkIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes smoothWalkIn {
+      0% {
+        opacity: 0;
+        transform: translateY(42px) translateX(-14px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) translateX(0) scale(1);
+      }
+    }
+
+    .scene-wiggle {
+      animation: gentleRub 0.65s ease-in-out;
+    }
+
+    @keyframes gentleRub {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-4deg) scale(1.02); }
+      55% { transform: rotate(4deg) scale(1.025); }
+      80% { transform: rotate(-1.5deg) scale(1.01); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .scene-happy {
+      animation: happyJoy 0.85s ease-in-out infinite;
+    }
+
+    @keyframes happyJoy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-10px) scale(1.03); }
+    }
+
+    .teddy-svg {
+      width: 175px;
+      height: 205px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .tear-drop {
+      opacity: 0;
+    }
+
+    .crying-mode .tear-drop {
+      animation: cryStream 1.2s infinite ease-in;
+    }
+
+    .crying-mode .tear-right {
+      animation-delay: 0.45s;
+    }
+
+    @keyframes cryStream {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.8);
+      }
+      20% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(24px) scale(1.08);
+      }
+    }
+
+    .heart-badge {
+      position: relative;
+      width: 122px;
+      height: 112px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: cuteHeartbeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes cuteHeartbeat {
+      0% { transform: scale(1); }
+      16% { transform: scale(1.12); }
+      30% { transform: scale(0.98); }
+      46% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .heart-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 22px rgba(255, 72, 132, 0.52));
+    }
+
+    .heart-name {
+      position: relative;
+      z-index: 3;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(85, 6, 36, 0.85);
+      margin-top: -4px;
+      pointer-events: none;
+    }
+
+    .touch-hint {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      font-size: 28px;
+      z-index: 6;
+      pointer-events: none;
+      animation: fingerPulse 1.25s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    .touch-hint.hidden {
+      display: none;
+    }
+
+    @keyframes fingerPulse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-8px, -9px) scale(0.9); }
+    }
+
+    .speech-area {
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .reveal-text {
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--text-main);
+      font-weight: 500;
+      opacity: 0;
+      display: none;
+    }
+
+    .reveal-text.show {
+      display: block;
+      animation: dissolveReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes dissolveReveal {
+      0% {
+        opacity: 0;
+        filter: blur(9px);
+        transform: translateY(-16px) scale(0.88);
+      }
+      65% {
+        opacity: 0.92;
+        filter: blur(1px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .meter-box {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meter-box.show {
+      display: flex;
+      animation: dissolveReveal 0.65s ease forwards;
+    }
+
+    .meter-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-pill {
+      padding: 11px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-pill:hover,
+    .btn-pill.active {
+      background: rgba(255, 107, 157, 0.22);
+      border-color: var(--accent-rose);
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .next-btn,
+    .forgive-btn {
+      padding: 13px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff6b9d, #8b5cf6);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .next-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .next-btn:not(:disabled):hover,
+    .forgive-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .forgive-btn {
+      width: 100%;
+      display: none;
+    }
+
+    .forgive-btn.show {
+      display: block;
+    }
+
+    .floating-item {
+      position: fixed;
+      bottom: -24px;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 30;
+      animation: floatUp 2.5s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-85vh) scale(1.25); }
+    }
+
+    @media (max-width: 440px) {
+      .teddy-svg { width: 148px; height: 175px; }
+      .heart-badge { width: 104px; height: 96px; }
+      .heart-name { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-orb one"></div>
+    <div class="bg-orb two"></div>
+    <div class="bg-orb three"></div>
+    <span class="bg-sparkle" style="top:14%; left:22%; animation-delay:0s;"></span>
+    <span class="bg-sparkle" style="top:28%; left:78%; animation-delay:0.8s;"></span>
+    <span class="bg-sparkle" style="top:64%; left:16%; animation-delay:1.5s;"></span>
+    <span class="bg-sparkle" style="top:76%; left:82%; animation-delay:2.1s;"></span>
+    <span class="bg-sparkle" style="top:44%; left:88%; animation-delay:1.2s;"></span>
+  </div>
+
+  <div class="app">
+    <div class="level-dots">
+      <span class="dot active" id="dot0"></span>
+      <span class="dot" id="dot1"></span>
+      <span class="dot" id="dot2"></span>
+      <span class="dot" id="dot3"></span>
+    </div>
+
+    <div class="stage" id="stage" title="தொட்டுப் பாருங்க அல்லது தடவுங்க">
+      <div class="scene-group scene-walk-in" id="sceneGroup">
+        <svg class="teddy-svg" id="teddySvg" viewBox="0 0 200 235" xmlns="http://www.w3.org/2000/svg" aria-label="Teddy Bear">
+          <defs>
+            <radialGradient id="cleanTeddyPink" cx="35%" cy="26%" r="74%">
+              <stop offset="0%" stop-color="#ffb6d0" />
+              <stop offset="56%" stop-color="#ff699e" />
+              <stop offset="100%" stop-color="#bd295d" />
+            </radialGradient>
+            <radialGradient id="cleanSnout" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff7fa" />
+              <stop offset="100%" stop-color="#ffd4e4" />
+            </radialGradient>
+          </defs>
+
+          <rect x="65" y="168" width="24" height="46" rx="12" fill="url(#cleanTeddyPink)" />
+          <ellipse cx="77" cy="212" rx="15" ry="8.5" fill="#cc3267" />
+
+          <rect x="111" y="168" width="24" height="46" rx="12" fill="url(#cleanTeddyPink)" />
+          <ellipse cx="123" cy="212" rx="15" ry="8.5" fill="#cc3267" />
+
+          <circle cx="58" cy="48" r="23" fill="url(#cleanTeddyPink)" />
+          <circle cx="58" cy="48" r="13" fill="#ff9fc0" opacity="0.72" />
+
+          <circle cx="142" cy="48" r="23" fill="url(#cleanTeddyPink)" />
+          <circle cx="142" cy="48" r="13" fill="#ff9fc0" opacity="0.72" />
+
+          <ellipse cx="100" cy="142" rx="43" ry="43" fill="url(#cleanTeddyPink)" />
+          <ellipse cx="100" cy="146" rx="25" ry="27" fill="rgba(255, 226, 238, 0.22)" />
+
+          <path d="M 61 112 C 42 118, 39 144, 48 156 C 54 163, 64 157, 66 142 C 67 131, 66 120, 61 112 Z" fill="url(#cleanTeddyPink)" />
+          <path d="M 139 112 C 158 118, 161 144, 152 156 C 146 163, 136 157, 134 142 C 133 131, 134 120, 139 112 Z" fill="url(#cleanTeddyPink)" />
+
+          <ellipse cx="100" cy="76" rx="47" ry="41" fill="url(#cleanTeddyPink)" />
+
+          <path id="browLeft" d="M 73 61 Q 80 57 87 61" stroke="#46192b" stroke-width="2.7" fill="none" stroke-linecap="round" />
+          <path id="browRight" d="M 127 61 Q 120 57 113 61" stroke="#46192b" stroke-width="2.7" fill="none" stroke-linecap="round" />
+
+          <circle id="eyeLeft" cx="80" cy="70" r="6.5" fill="#1b1220" />
+          <circle id="shineLeft" cx="78" cy="68" r="2.3" fill="#ffffff" />
+
+          <circle id="eyeRight" cx="120" cy="70" r="6.5" fill="#1b1220" />
+          <circle id="shineRight" cx="118" cy="68" r="2.3" fill="#ffffff" />
+
+          <ellipse id="blushLeft" cx="69" cy="79" rx="6.5" ry="4" fill="rgba(255, 72, 128, 0.34)" />
+          <ellipse id="blushRight" cx="131" cy="79" rx="6.5" ry="4" fill="rgba(255, 72, 128, 0.34)" />
+
+          <path class="tear-drop tear-left" d="M 80 78 C 76 85, 76 90, 80 92 C 84 90, 84 85, 80 78 Z" fill="#7dd3fc" />
+          <path class="tear-drop tear-right" d="M 120 78 C 116 85, 116 90, 120 92 C 124 90, 124 85, 120 78 Z" fill="#7dd3fc" />
+
+          <ellipse cx="100" cy="83" rx="18" ry="13" fill="url(#cleanSnout)" />
+          <ellipse cx="100" cy="79" rx="6" ry="4.2" fill="#3a1927" />
+          <path id="teddyMouth" d="M 92 92 Q 100 86 108 92" stroke="#3a1927" stroke-width="2.6" fill="none" stroke-linecap="round" />
+        </svg>
+
+        <div class="heart-badge" aria-label="Elinna">
+          <svg class="heart-svg" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cleanHeartGrad" x1="15%" y1="10%" x2="85%" y2="95%">
+                <stop offset="0%" stop-color="#ff8ab4" />
+                <stop offset="55%" stop-color="#ff3d7f" />
+                <stop offset="100%" stop-color="#b81750" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 60 98 C 60 98, 12 67, 12 34 C 12 18, 25 8, 40 8 C 50 8, 57 14, 60 21 C 63 14, 70 8, 80 8 C 95 8, 108 18, 108 34 C 108 67, 60 98, 60 98 Z"
+              fill="url(#cleanHeartGrad)"
+            />
+          </svg>
+          <span class="heart-name">Elinna</span>
+        </div>
+      </div>
+
+      <div class="touch-hint" id="touchHint">👆</div>
+    </div>
+
+    <div class="speech-area">
+      <p class="reveal-text" id="text-0">
+        ஹேய்... நான் தெரியாம எதுவும் கதைச்சு, அது உங்களை ஹர்ட் பண்ணிடுச்சுன்னு எனக்குப் புரியுது. அதுக்கு சாரி மேடம்.
+      </p>
+
+      <div id="text-1" style="display:none; flex-direction:column; gap:10px;">
+        <p class="reveal-text" id="text-1a">
+          ஆனா எதனால நீங்க என் மேல கோபமா இருக்கீங்கன்னு எனக்கு சரியாத் தெரியல. ஆனா அது உங்களை கோபப்படுத்திடுச்சுன்னு மட்டும் தெரியுது.
+        </p>
+        <p class="reveal-text" id="text-1b">
+          நீங்க சொன்னா கண்டிப்பா நான் அதை மாத்திக்கிறேன் மேடம்... ப்ளீஸ்.
+        </p>
+      </div>
+
+      <div class="meter-box" id="text-2">
+        <div class="meter-buttons">
+          <button class="btn-pill" data-val="100">100% கோபம்</button>
+          <button class="btn-pill" data-val="50">50% கோபம்</button>
+          <button class="btn-pill" data-val="10">10% கோபம்</button>
+        </div>
+        <p class="reveal-text" id="meterReply"></p>
+      </div>
+
+      <div id="text-3" style="display:none; flex-direction:column; gap:12px;">
+        <button class="forgive-btn show" id="forgiveBtn">சரி, மன்னிச்சிட்டேன்</button>
+        <p class="reveal-text" id="finalText">
+          சோ... இனி நான் இப்படி எதுவும் பண்ண மாட்டேன். இப்போ இனி கோபப்படாம ஜாலியா கதைக்கலாமா?
+        </p>
+      </div>
+    </div>
+
+    <div class="action-row" id="actionRow">
+      <button class="next-btn" id="nextBtn" disabled>இன்னும் கொஞ்சம் கேளுங்க</button>
+    </div>
+  </div>
+
+  <script>
+    let currentLevel = 0;
+    let levelUnlocked = false;
+
+    const stage = document.getElementById('stage');
+    const sceneGroup = document.getElementById('sceneGroup');
+    const teddySvg = document.getElementById('teddySvg');
+    const teddyMouth = document.getElementById('teddyMouth');
+    const browLeft = document.getElementById('browLeft');
+    const browRight = document.getElementById('browRight');
+    const eyeLeft = document.getElementById('eyeLeft');
+    const eyeRight = document.getElementById('eyeRight');
+    const shineLeft = document.getElementById('shineLeft');
+    const shineRight = document.getElementById('shineRight');
+    const touchHint = document.getElementById('touchHint');
+    const nextBtn = document.getElementById('nextBtn');
+    const actionRow = document.getElementById('actionRow');
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const meterReply = document.getElementById('meterReply');
+
+    /** @type {Record<string, string>} */
+    const angerMessages = {
+      "100": "சரி, நான் இப்போ அமைதியா இருக்கேன். ஆனா உங்க மெசேஜுக்காக வெயிட் பண்ணிட்டு இருப்பேன், Elinna.",
+      "50": "கோபம் கொஞ்சம் குறைஞ்சிருக்குன்னு நினைக்கிறேன்... இவ்வளவு தூரம் கோபம் குறைஞ்சதுக்கே ரொம்ப நிம்மதியா இருக்கு. இப்போ கொஞ்சம் கொஞ்சமா கதைக்கலாமா?",
+      "10": "கிட்டத்தட்ட கோபம் போயிடுச்சு போல... சரி, இனி நாம இதையே பெருசாக்காம, இன்னும் கொஞ்சம் கதைக்கலாமா?"
+    };
+
+    /** @param {number} lvl */
+    function updateDots(lvl) {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('dot' + i);
+        if (dot) dot.classList.toggle('active', i === lvl);
+      }
+    }
+
+    /** @param {'sorry' | 'crying' | 'hopeful' | 'happy'} mode */
+    function setFacialExpression(mode) {
+      sceneGroup.classList.remove('scene-happy');
+      teddySvg.classList.remove('crying-mode');
+
+      eyeLeft.setAttribute('r', '6.5');
+      eyeRight.setAttribute('r', '6.5');
+      shineLeft.style.opacity = '1';
+      shineRight.style.opacity = '1';
+
+      if (mode === 'sorry') {
+        browLeft.setAttribute('d', 'M 73 61 Q 80 57 87 61');
+        browRight.setAttribute('d', 'M 127 61 Q 120 57 113 61');
+        teddyMouth.setAttribute('d', 'M 92 92 Q 100 86 108 92');
+      } else if (mode === 'crying') {
+        teddySvg.classList.add('crying-mode');
+        browLeft.setAttribute('d', 'M 72 58 Q 80 54 88 61');
+        browRight.setAttribute('d', 'M 128 58 Q 120 54 112 61');
+        eyeLeft.setAttribute('r', '7.2');
+        eyeRight.setAttribute('r', '7.2');
+        teddyMouth.setAttribute('d', 'M 91 93 Q 100 85 109 93');
+      } else if (mode === 'hopeful') {
+        browLeft.setAttribute('d', 'M 73 60 Q 80 57 87 60');
+        browRight.setAttribute('d', 'M 127 60 Q 120 57 113 60');
+        teddyMouth.setAttribute('d', 'M 93 89 Q 100 93 107 89');
+      } else if (mode === 'happy') {
+        browLeft.setAttribute('d', 'M 73 57 Q 80 53 87 57');
+        browRight.setAttribute('d', 'M 127 57 Q 120 53 113 57');
+        teddyMouth.setAttribute('d', 'M 90 87 Q 100 97 110 87');
+        sceneGroup.classList.add('scene-happy');
+      }
+    }
+
+    /** @param {'sorry' | 'crying' | 'hopeful' | 'happy'} emotion */
+    function replayWalkIn(emotion) {
+      setFacialExpression(emotion);
+      sceneGroup.classList.remove('scene-walk-in');
+      void sceneGroup.offsetWidth;
+      sceneGroup.classList.add('scene-walk-in');
+    }
+
+    function triggerRubReaction() {
+      sceneGroup.classList.remove('scene-wiggle');
+      void sceneGroup.offsetWidth;
+      sceneGroup.classList.add('scene-wiggle');
+    }
+
+    function revealCurrentLevelContent() {
+      if (levelUnlocked) {
+        triggerRubReaction();
+        return;
+      }
+      levelUnlocked = true;
+      touchHint.classList.add('hidden');
+      triggerRubReaction();
+
+      if (currentLevel === 0) {
+        setFacialExpression('sorry');
+        document.getElementById('text-0').classList.add('show');
+        nextBtn.disabled = false;
+      } else if (currentLevel === 1) {
+        setFacialExpression('crying');
+        document.getElementById('text-1').style.display = 'flex';
+        document.getElementById('text-1a').classList.add('show');
+        setTimeout(() => {
+          document.getElementById('text-1b').classList.add('show');
+          nextBtn.disabled = false;
+        }, 350);
+      } else if (currentLevel === 2) {
+        document.getElementById('text-2').classList.add('show');
+      } else if (currentLevel === 3) {
+        document.getElementById('text-3').style.display = 'flex';
+      }
+    }
+
+    stage.addEventListener('pointerdown', revealCurrentLevelContent);
+    stage.addEventListener('pointermove', (e) => {
+      if (e.buttons > 0 || e.pointerType === 'touch') {
+        revealCurrentLevelContent();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentLevel >= 3) return;
+      currentLevel++;
+      levelUnlocked = false;
+      nextBtn.disabled = true;
+      touchHint.classList.remove('hidden');
+      updateDots(currentLevel);
+
+      document.getElementById('text-0').style.display = 'none';
+      document.getElementById('text-1').style.display = 'none';
+      document.getElementById('text-2').classList.remove('show');
+      document.getElementById('text-3').style.display = 'none';
+
+      if (currentLevel === 1) {
+        replayWalkIn('crying');
+      } else if (currentLevel === 2) {
+        replayWalkIn('sorry');
+      } else if (currentLevel === 3) {
+        replayWalkIn('sorry');
+        document.getElementById('text-3').style.display = 'flex';
+        actionRow.style.display = 'none';
+        touchHint.classList.add('hidden');
+        levelUnlocked = true;
+      }
+    });
+
+    document.querySelectorAll('.btn-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        triggerRubReaction();
+
+        const val = btn.getAttribute('data-val') || '100';
+        if (val === "100") {
+          setFacialExpression('crying');
+        } else if (val === "50") {
+          setFacialExpression('hopeful');
+        } else if (val === "10") {
+          setFacialExpression('happy');
+        }
+
+        meterReply.textContent = angerMessages[val] || angerMessages["100"];
+        meterReply.classList.remove('show');
+        void meterReply.offsetWidth;
+        meterReply.classList.add('show');
+        nextBtn.disabled = false;
+      });
+    });
+
+    forgiveBtn.addEventListener('click', () => {
+      setFacialExpression('happy');
+      document.getElementById('finalText').classList.add('show');
+      forgiveBtn.textContent = 'சமாதானம் ஆயிடுச்சு ✨';
+      spawnEmojis(['💖', '🧸', '✨', '🌸'], 16);
+    });
+
+    /**
+     * @param {string[]} list
+     * @param {number} count
+     */
+    function spawnEmojis(list, count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'floating-item';
+          el.textContent = list[Math.floor(Math.random() * list.length)];
+          el.style.left = Math.random() * 90 + 5 + 'vw';
+          el.style.animationDuration = (2.1 + Math.random() * 1.1) + 's';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3200);
+        }, i * 90);
+      }
+    }
+
+    setFacialExpression('sorry');
+  </script>
+</body>
+</html>
